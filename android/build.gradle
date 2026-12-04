@@ -9,11 +9,12 @@ buildscript {
         ndkVersion = "27.1.12297006"
         kotlinVersion = "2.2.0"
 
-        googlePlayServicesAuthVersion = "19.2.0"
+        //22.x removed the Google Sign-In API that @react-native-google-signin is built on
+        googlePlayServicesAuthVersion = "21.6.0"
 
-        //react-native-iap
-        androidXAnnotation = "1.1.0"
-        androidXBrowser = "1.0.0"
+        //react-native-inappbrowser-reborn
+        androidXAnnotation = "1.11.0"
+        androidXBrowser = "1.10.0"
     }
     repositories {
         google()
@@ -22,7 +23,7 @@ buildscript {
     dependencies {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath 'com.google.gms:google-services:4.3.8'
+        classpath 'com.google.gms:google-services:4.6.0'
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
     }
 }
