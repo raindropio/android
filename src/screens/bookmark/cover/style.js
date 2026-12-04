@@ -1,7 +1,7 @@
 import styled from 'styled-components/native'
 import { StyleSheet, Platform } from 'react-native'
 import { Touchable } from 'react-native-gesture-handler'
-import { LegacyFlatList as FlatList } from 'react-native-gesture-handler'
+import { FlatList } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 //Covers

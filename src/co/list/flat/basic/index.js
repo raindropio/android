@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { LegacyFlatList as FlatList, LegacyRefreshControl } from 'react-native-gesture-handler'
+import { FlatList, RefreshControl } from 'react-native-gesture-handler'
 import Animated from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -17,7 +17,7 @@ export const options = props=>({
 //creates a RefreshControl from onRefresh; it has to be passed explicitly
 export function refreshControl({ onRefresh, refreshing=false }) {
 	if (typeof onRefresh != 'function') return undefined
-	return <LegacyRefreshControl refreshing={!!refreshing} onRefresh={onRefresh} />
+	return <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} />
 }
 
 const BaseList = styled(Animated.createAnimatedComponent(FlatList)).attrs(options)`

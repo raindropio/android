@@ -28,6 +28,7 @@ function NativeAuth({ route: { params={} }, navigation }) {
                     navigation.goBack()
             })
             .catch(error => {
+                navigation.goBack()
                 Alert.alert(t.s('error'), error?.message)
             })
     }, [provider, dispatch, navigation])

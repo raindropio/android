@@ -1,5 +1,5 @@
 import styled from 'styled-components/native'
-import { Touchable, LegacyScrollView as ScrollView } from 'react-native-gesture-handler'
+import { Touchable, ScrollView } from 'react-native-gesture-handler'
 
 export const Strip = styled(ScrollView).attrs({
     horizontal: true,

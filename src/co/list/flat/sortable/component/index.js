@@ -1,7 +1,7 @@
 import { useState, useEffect, useEffectEvent } from 'react'
 import { PropTypes } from 'prop-types'
 import { View, StyleSheet } from 'react-native'
-import { LegacyFlatList as FlatList } from 'react-native-gesture-handler'
+import { FlatList, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useSharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -9,7 +9,7 @@ import useMeasure from './useMeasure'
 import useSelected from './useSelected'
 import useHover from './useHover'
 import withReorder from './withReorder'
-import Gesture from './gesture'
+import useSortableGesture from './gesture'
 import Ghost from './ghost'
 import { refreshControl } from 'co/list/flat/basic'
 
@@ -79,16 +79,11 @@ function Sortable({ reorder, forwardedRef, onRefresh, refreshing, ...props }) {
 
     const insets = useSafeAreaInsets()
 
+    const pan = useSortableGesture({ sortEnabled: props.sortEnabled, onTouchStart, onTouchEnd, windowX, windowY })
+
     return (
         <>
-            <Gesture 
-                {...props}
-
-                windowX={windowX}
-                windowY={windowY}
-                
-                onTouchStart={onTouchStart}
-                onTouchEnd={onTouchEnd}>
+            <GestureDetector gesture={pan}>
                 <AnimatedFlatList 
                     {...props}
                     {...measureProps}
@@ -104,7 +99,7 @@ function Sortable({ reorder, forwardedRef, onRefresh, refreshing, ...props }) {
                         paddingLeft: insets.left,
                         paddingRight: insets.right
                     }} />
-            </Gesture>
+            </GestureDetector>
 
             {/* always-mounted wrapper: Ghost appears/disappears inside it, because
                 mounting siblings next to the display:contents GestureDetector

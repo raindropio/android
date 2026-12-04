@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import Animated, { useSharedValue, useAnimatedStyle, interpolate, Extrapolation, withSpring } from 'react-native-reanimated'
-import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import { GestureDetector, usePanGesture, useTapGesture, useCompetingGestures } from 'react-native-gesture-handler'
 import { scheduleOnRN } from 'react-native-worklets'
 import { width } from './button'
 import Context from './context'
@@ -92,30 +92,29 @@ export default function MySwipeable({ left, right, children }) {
 
     useEffect(() => () => { opened.delete(close) }, [close])
 
-    //builder api on purpose: it goes through the legacy detector which attaches to
-    //the child directly, without the display:contents native view the v3 hooks
-    //detector renders (that node crashes Fabric when list rows recycle mid-animation)
-    const pan = Gesture.Pan()
-        .enabled(left || right ? true : false)
-        .activeOffsetX([-10, 50])
-        .onBegin(() => {
+    const pan = usePanGesture({
+        enabled: left || right ? true : false,
+        activeOffsetX: [-10, 50],
+        onBegin: () => {
             startX.set(x.get())
             scheduleOnRN(closeOthers)
-        })
-        .onUpdate(e => {
+        },
+        onUpdate: e => {
             x.set(startX.get() + e.translationX)
-        })
-        .onEnd(e => {
+        },
+        onDeactivate: e => {
             scheduleOnRN(settle, sides, e.translationX, e.velocityX)
-        })
+        }
+    })
 
-    const tap = Gesture.Tap()
-        .enabled(value ? true : false)
-        .onStart(() => {
+    const tap = useTapGesture({
+        enabled: value ? true : false,
+        onActivate: () => {
             scheduleOnRN(close)
-        })
+        }
+    })
 
-    const gesture = Gesture.Race(pan, tap)
+    const gesture = useCompetingGestures(pan, tap)
 
     const leftStyle = useAnimatedStyle(() => ({
         transform: [{ translateX: interpolate(x.value, [0, leftWidth || 1], [-(leftWidth || 1), 0], Extrapolation.CLAMP) }]
