@@ -31,6 +31,7 @@ export default function OpenInternalWebView({ bookmark: { _id, link, type }, vie
 
     //source
     const source = getSource({ _id, link, type }, view, { dark, font_family, font_size })
+    const preview = view == 'article' || view == 'embed'
 
     //back gesture
     const [canGoBack, setCanGoBack] = useState(false)
@@ -62,6 +63,10 @@ export default function OpenInternalWebView({ bookmark: { _id, link, type }, vie
             source={source}
             sharedCookiesEnabled={view != 'web'}
             setSupportMultipleWindows={false}
+
+            //preview sizes its own text, system font scale and 8px minimum font break pdf text layer
+            textZoom={preview ? 100 : undefined}
+            minimumFontSize={preview ? 1 : undefined}
 
             //loading
             onLoadProgress={onLoadProgress}

@@ -84,21 +84,25 @@ function Sortable({ reorder, forwardedRef, onRefresh, refreshing, ...props }) {
     return (
         <>
             <GestureDetector gesture={pan}>
-                <AnimatedFlatList 
-                    {...props}
-                    {...measureProps}
-                    {...(active ? {
-                        pointerEvents: 'none'
-                    } : {})}
-                    scrollEnabled={!active}
-                    refreshControl={refreshControl({ onRefresh, refreshing })}
-                    ref={forwardedRef}
-                    renderItem={active ? renderItem : props.renderItem}
-                    contentContainerStyle={{
-                        paddingBottom: insets.bottom,
-                        paddingLeft: insets.left,
-                        paddingRight: insets.right
-                    }} />
+                {/* a detector whose only child is another detector (the list) gets a 0x0 native view,
+                    android routes neither key events nor mouse wheel through it */}
+                <View style={props.style}>
+                    <AnimatedFlatList 
+                        {...props}
+                        {...measureProps}
+                        {...(active ? {
+                            pointerEvents: 'none'
+                        } : {})}
+                        scrollEnabled={!active}
+                        refreshControl={refreshControl({ onRefresh, refreshing })}
+                        ref={forwardedRef}
+                        renderItem={active ? renderItem : props.renderItem}
+                        contentContainerStyle={{
+                            paddingBottom: insets.bottom,
+                            paddingLeft: insets.left,
+                            paddingRight: insets.right
+                        }} />
+                </View>
             </GestureDetector>
 
             {/* always-mounted wrapper: Ghost appears/disappears inside it, because
