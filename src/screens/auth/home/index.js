@@ -4,6 +4,7 @@ import t from 't'
 import { Form } from 'co/form'
 import Goto from 'co/goto'
 import { WelcomeView, IntroView, IntroTitle, IntroSubtitle } from './style'
+import openJWT from '../jwt/open'
 
 function AuthWelcome({ navigation }) {
 	const onLogin = ()=>
@@ -13,7 +14,7 @@ function AuthWelcome({ navigation }) {
 		navigation.navigate('register')
 
 	const onApple = ()=>
-		navigation.navigate('native', { provider: 'apple' })
+		openJWT('apple')
 
 	const onGoogle = ()=>
 		navigation.navigate('native', { provider: 'google' })

@@ -4,10 +4,9 @@ import { Alert } from 'react-native'
 import { useDispatch } from 'react-redux'
 import { loginNative } from 'data/actions/user'
 
-import apple from './apple.ios'
 import google from './google'
 
-const providers = { apple, google }
+const providers = { google }
 
 function NativeAuth({ route: { params={} }, navigation }) {
     const { provider } = params

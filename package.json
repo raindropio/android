@@ -12,7 +12,6 @@
     "postinstall": "patch-package && sync-dotenv"
   },
   "dependencies": {
-    "@invertase/react-native-apple-authentication": "^2.5.1",
     "@react-native-community/datetimepicker": "^9.3.0",
     "@react-native-community/progress-view": "^2.0.2",
     "@react-native-documents/picker": "^12.1.0",
