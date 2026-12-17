@@ -3,10 +3,10 @@ import externalUrl from 'modules/format/url/external'
 import system from './system'
 
 export default async function ChromeBrowser({ bookmark }) {
-    try {
-        let link = await externalUrl(bookmark.link)
+    const link = await externalUrl(bookmark.link)
 
-        return InAppBrowser.open(link, {
+    try {
+        return await InAppBrowser.open(link, {
             enableUrlBarHiding: true,
             showTitle: true,
             enableDefaultShare: true,
@@ -15,6 +15,6 @@ export default async function ChromeBrowser({ bookmark }) {
             showInRecents: true
         })
     } catch(e) {
-        return system({bookmark})
+        return system({ bookmark, link })
     }
 }
