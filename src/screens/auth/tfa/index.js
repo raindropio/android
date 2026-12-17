@@ -37,7 +37,7 @@ function AuthTFA({ route: { params: { token } } }) {
                     editable={status != 'loading'}
                     value={code}
                     autoFocus={true}
-                    blurOnSubmit={false}
+                    submitBehavior='submit'
                     placeholder={t.s('enterTotp')}
                     keyboardType='numeric'
                     textContentType='oneTimeCode'

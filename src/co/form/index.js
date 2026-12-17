@@ -51,9 +51,9 @@ export function ScrollForm(props) {
 	)
 }
 
-export const BaseInput = styled(TextInput).attrs(({ theme, blurOnSubmit=true, enablesReturnKeyAutomatically=true })=>({
+export const BaseInput = styled(TextInput).attrs(({ theme, submitBehavior='blurAndSubmit', enablesReturnKeyAutomatically=true })=>({
 	enablesReturnKeyAutomatically,
-	blurOnSubmit,
+	submitBehavior,
 	underlineColorAndroid: 'transparent',
 	disableFullscreenUI: true,
 	placeholderTextColor: theme.text.secondary,

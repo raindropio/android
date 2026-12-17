@@ -6,8 +6,8 @@ buildscript {
         minSdkVersion = 24
         compileSdkVersion = 37
         targetSdkVersion = 36
-        ndkVersion = "27.1.12297006"
-        kotlinVersion = "2.2.0"
+        ndkVersion = "28.2.13676358"
+        kotlinVersion = "2.3.21"
 
         //22.x removed the Google Sign-In API that @react-native-google-signin is built on
         googlePlayServicesAuthVersion = "21.6.0"

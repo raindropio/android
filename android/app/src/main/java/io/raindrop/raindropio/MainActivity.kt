@@ -2,7 +2,6 @@ package io.raindrop.raindropio
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 import android.content.Intent
@@ -24,11 +23,10 @@ class MainActivity : ReactActivity() {
     }
 
     /**
-     * Returns the instance of the [ReactActivityDelegate]. Here we use a util class [DefaultReactActivityDelegate]
-     * which allows you to easily enable Fabric and Concurrent React (aka React 18) with two boolean flags.
+     * Returns the instance of the [ReactActivityDelegate].
      */
     override fun createReactActivityDelegate(): ReactActivityDelegate =
-      DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
+      DefaultReactActivityDelegate(this, mainComponentName)
 
     override fun onStart() {
         super.onStart()

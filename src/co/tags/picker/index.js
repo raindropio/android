@@ -65,7 +65,7 @@ export default function TagsPicker({ ref, ...props }) {
 					onSubmit={onFieldSubmit}
 					style={flexOne}
 					autoFocus
-					blurOnSubmit={false}
+					submitBehavior='submit'
 					placeholder={t.s('addTags')+'...'}
 					returnKeyType='send'
 					returnKeyLabel={t.s('add')} />

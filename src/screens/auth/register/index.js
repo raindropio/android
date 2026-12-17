@@ -54,7 +54,7 @@ function AuthEmailRegister() {
 					editable={!isLoading}
 					value={name}
 					autoFocus={true}
-					blurOnSubmit={false}
+					submitBehavior='submit'
 					placeholder={t.s('username')}
 					textContentType='username'
 					autoCapitalize='none'
@@ -66,7 +66,7 @@ function AuthEmailRegister() {
 					editable={!isLoading}
 					ref={emailRef}
 					value={email}
-					blurOnSubmit={false}
+					submitBehavior='submit'
 					placeholder={t.s('email')}
 					textContentType='username'
 					returnKeyType='next'

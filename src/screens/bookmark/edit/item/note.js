@@ -11,7 +11,7 @@ export default function BookmarkEditNote({ item: { note }, focus, status, onChan
             optional
             value={note}
             multiline={true}
-            blurOnSubmit={false}
+            submitBehavior='newline'
             autoCorrect={false}
             spellCheck={false}
             maxHeight={168}

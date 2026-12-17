@@ -36,7 +36,7 @@ function AuthEmailLogin({ navigation }) {
 					editable={status != 'loading'}
 					value={email}
 					autoFocus={true}
-					blurOnSubmit={false}
+					submitBehavior='submit'
 					placeholder={t.s('emailOrUsername')}
 					textContentType='username'
 					autoComplete='username'

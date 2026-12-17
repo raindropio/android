@@ -18,7 +18,7 @@ export default function BookmarkEditExcerpt({ item: { excerpt }, focus, status, 
             value={excerpt}
             multiline={focused}
             numberOfLines={focused ? 4 : 1}
-            blurOnSubmit={false}
+            submitBehavior='newline'
             autoCorrect={false}
             spellCheck={false}
             maxHeight={168}
